@@ -1,0 +1,157 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Madrid}
+\usepackage[UTF8,fontset=none]{ctex}
+\usefonttheme{professionalfonts}
+\usefonttheme{serif}
+\usepackage{unicode-math}
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setCJKmainfont{SimHei}[AutoFakeBold=2]
+\setCJKsansfont{SimHei}[AutoFakeBold=2]
+\setCJKmonofont{SimHei}
+\setmathfont{Latin Modern Math}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+
+\definecolor{PKURed}{cmyk}{0,1,1,0.45}
+\definecolor{Ink}{HTML}{222222}
+\definecolor{Paper}{HTML}{F2F3F5}
+\setbeamercolor{normal text}{fg=Ink,bg=Paper}
+\setbeamercolor{background canvas}{bg=Paper}
+\setbeamercolor{structure}{fg=PKURed}
+\setbeamercolor{palette primary}{fg=white,bg=PKURed}
+\setbeamercolor{palette secondary}{fg=white,bg=PKURed}
+\setbeamercolor{palette tertiary}{fg=white,bg=PKURed}
+\setbeamercolor{title}{fg=white,bg=PKURed}
+\setbeamercolor{frametitle}{fg=white,bg=PKURed}
+% Open content groups: no colored title cap or tinted panel.
+\setbeamercolor{block title}{fg=Ink,bg=Paper}
+\setbeamercolor{block body}{fg=Ink,bg=Paper}
+\setbeamercolor{block title example}{fg=Ink,bg=Paper}
+\setbeamercolor{block body example}{fg=Ink,bg=Paper}
+\setbeamercolor{block title alerted}{fg=PKURed,bg=Paper}
+\setbeamercolor{block body alerted}{fg=Ink,bg=Paper}
+\setbeamercolor{page number in head/foot}{fg=Ink!65}
+\setbeamerfont{title}{size=\LARGE,series=\mdseries}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block body}{size=\normalsize}
+\setbeamertemplate{block begin}{%
+  \par\vskip2mm
+  {\usebeamerfont{block title}\color{Ink}\insertblocktitle\par}%
+  \vskip1mm{\color{PKURed!35}\hrule height0.35pt}\vskip1.5mm
+  \begin{beamercolorbox}[wd=\linewidth,sep=0pt]{block body}\usebeamerfont{block body}}
+\setbeamertemplate{block end}{\end{beamercolorbox}\vskip1mm}
+\setbeamertemplate{block example begin}{\usebeamertemplate{block begin}}
+\setbeamertemplate{block example end}{\usebeamertemplate{block end}}
+\setbeamertemplate{block alerted begin}{\usebeamertemplate{block begin}}
+\setbeamertemplate{block alerted end}{\usebeamertemplate{block end}}
+% Four arguments: index, research question, task, explanation.
+\newcommand{\PKUResearchRow}[4]{%
+  \par\noindent
+  \begin{minipage}[t]{0.065\linewidth}
+    \vspace{0pt}{\fontsize{16}{19}\selectfont\color{PKURed!65}#1}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.275\linewidth}
+    \vspace{0pt}{\fontsize{13}{17}\selectfont\bfseries\color{Ink}#2\par}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.60\linewidth}
+    \vspace{0pt}{\fontsize{11}{15}\selectfont\color{Ink}#3\par}
+    \vspace{1.3mm}{\fontsize{10}{14}\selectfont\color{Ink!65}#4\par}
+  \end{minipage}\par
+  \vspace{3mm}{\color{Ink!13}\hrule height0.35pt}\vspace{4mm}}
+\setbeamertemplate{title page}[default][colsep=-4bp,rounded=true,shadow=false]
+\setbeamertemplate{headline}{}
+\newif\ifPKUSpecialPage
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=4mm,rightskip=24mm]{frametitle}
+    \vbox to14mm{%
+      \hsize=\dimexpr\paperwidth-28mm\relax
+      \leftskip=0pt\rightskip=0pt\vfil
+      \usebeamerfont{frametitle}\strut\insertframetitle\strut\par
+      \ifx\insertframesubtitle\empty\else
+        {\usebeamerfont{framesubtitle}\insertframesubtitle\par}%
+      \fi
+      \vfil}
+  \end{beamercolorbox}}
+\AddToHook{shipout/foreground}{%
+  \ifPKUSpecialPage\else
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[Paper] ([xshift=-20mm]current page.north east) rectangle
+      ([yshift=-14mm]current page.north east);
+    \fill[Paper] ([xshift=-22mm]current page.north east) --
+      ([xshift=-20mm]current page.north east) --
+      ([xshift=-20mm,yshift=-2mm]current page.north east)
+      arc[start angle=0,end angle=90,radius=2mm] -- cycle;
+    \fill[Paper] ([xshift=-20mm,yshift=-12mm]current page.north east) --
+      ([xshift=-20mm,yshift=-14mm]current page.north east) --
+      ([xshift=-22mm,yshift=-14mm]current page.north east)
+      arc[start angle=-90,end angle=0,radius=2mm] -- cycle;
+    \fill[Paper] ([yshift=-14mm]current page.north west) rectangle
+      ([yshift=-14.3mm]current page.north east);
+    \node[anchor=north east,inner sep=0pt,xshift=-5.5mm,yshift=-2.5mm]
+      at (current page.north east)
+      {\includegraphics[height=9mm]{pku-logo.png}};
+  \end{tikzpicture}%
+  \fi}
+\newcommand{\PKUSpecialLayout}[2]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north west,inner sep=0pt]
+      at ([xshift=14mm,yshift=-10mm]current page.north west)
+      {\includegraphics[height=13mm]{pku-lockup.png}};
+    \node[anchor=east,inner sep=0pt,text=Ink!65,font=\small]
+      at ([xshift=-14mm,yshift=-17mm]current page.north east)
+      {学术报告\quad Academic presentation};
+    \draw[PKURed!30,line width=0.4pt]
+      ([xshift=14mm,yshift=-29mm]current page.north west) --
+      ([xshift=-14mm,yshift=-29mm]current page.north east);
+    \node[anchor=north west,inner sep=0pt,text width=132mm,
+      align=left,text=Ink,font=\fontsize{24}{29}\selectfont]
+      at ([xshift=14mm,yshift=-36mm]current page.north west) {#1};
+    \node[anchor=north west,inner sep=0pt,text width=132mm,
+      align=left,text=Ink!70,font=\fontsize{12}{16}\selectfont]
+      at ([xshift=14mm,yshift=-58mm]current page.north west) {#2};
+    \node[anchor=west,inner sep=0pt,font=\normalsize,text=Ink]
+      at ([xshift=14mm,yshift=15mm]current page.south west)
+      {\insertauthor};
+    \node[anchor=west,inner sep=0pt,font=\small,text=Ink!65]
+      at ([xshift=14mm,yshift=9mm]current page.south west)
+      {\insertinstitute};
+    \node[anchor=east,inner sep=0pt,font=\small,text=Ink!65]
+      at ([xshift=-14mm,yshift=9mm]current page.south east)
+      {\insertdate};
+    \fill[PKURed] (current page.south west) rectangle
+      ([yshift=2mm]current page.south east);
+  \end{tikzpicture}}
+\setbeamertemplate{footline}{%
+  \vbox{%
+    \hbox{\color{PKURed!25}\rule{\paperwidth}{0.3pt}}%
+    \vskip3mm
+    \hbox to\paperwidth{%
+      \hspace{5mm}\usebeamerfont{page number in head/foot}%
+      \usebeamercolor[fg]{page number in head/foot}%
+      \insertshortauthor\enspace|\enspace Peking University\hfill
+      \insertshorttitle\hfill
+      \insertframenumber\,/\,\inserttotalframenumber\hspace{5mm}}%
+    \vskip4mm}}
+\setbeamertemplate{itemize items}[circle]
+\setbeamersize{text margin left=9mm,text margin right=20mm}
+
+\title[学术报告排版示例]{学术报告排版示例}
+\subtitle{Academic presentation typography check}
+\author{报告人姓名}
+\institute{北京大学\quad Peking University}
+\date{\today}
+
+
+\begin{document}
+\begin{frame}[t]{验证任务与评价重点}
+  \vspace{5mm}
+  \PKUResearchRow{01}{矩阵怎样形成}{任务一\quad 核函数积分与边界条件组装}{独立复算矩阵元素，核对变量与符号。}
+  \PKUResearchRow{02}{解有多准确}{任务二、三\quad 网格收敛与积分阶数}{任务四、五\quad 空间误差与热量平衡}
+  \PKUResearchRow{03}{代价怎样增长}{任务六\quad 组装、LU 与存储规模效应}{同族圆柱五档，固定核数与线程上限。}
+\end{frame}
+\end{document}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "学术撰写"
+  short_description: "以真实证据组织论文和报告，直接论述研究发现，减少防守性表述和无关工程细节"
+  default_prompt: "使用 $academic-writing 撰写或润色这篇论文或学术报告，直接表达有依据的内容，避免虚构，并控制工程实现细节的篇幅。"
+policy:
+  allow_implicit_invocation: true

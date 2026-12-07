@@ -1,0 +1,16 @@
+.system/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+*.log
+*.aux
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+*.synctex.gz
+.env
+.env.*
+!.env.example

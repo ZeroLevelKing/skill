@@ -1,0 +1,5 @@
+interface:
+  display_name: "北京大学学术 Beamer"
+  short_description: "用北大风格生成简洁学术幻灯片，支持中文、英文、数学公式与本机编译验证"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Origin 学术绘图"
+  short_description: "Origin 数据统计图及完整工程；二维面场与三维场转 Tecplot，批处理不弹文本窗口"
+policy:
+  allow_implicit_invocation: true

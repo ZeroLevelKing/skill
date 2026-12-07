@@ -1,0 +1,7 @@
+interface:
+  display_name: "默认学术论文 Academic"
+  short_description: "Create documents with the 默认学术论文 Academic template"
+  icon_large: "./assets/preview.png"
+  default_prompt: "Use $artifact-template-academic to create a document with this template."
+policy:
+  allow_implicit_invocation: true
