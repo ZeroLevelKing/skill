@@ -166,6 +166,55 @@
 \end{minipage}
 \end{frame}
 \endgroup}
+\newcommand{\FigurePair}[4]{%
+\begin{columns}[onlytextwidth,T]
+\begin{column}{.485\textwidth}\centering
+\includegraphics[height=46mm,width=\linewidth,keepaspectratio]{#1}\par\medskip
+{\small (a)\quad #2}
+\end{column}
+\begin{column}{.485\textwidth}\centering
+\includegraphics[height=46mm,width=\linewidth,keepaspectratio]{#3}\par\medskip
+{\small (b)\quad #4}
+\end{column}
+\end{columns}}
+
+% 在普通 frame 内使用，第二个参数可放 block、公式或短段落。
+\newcommand{\PKUFigureText}[2]{%
+  \begin{columns}[onlytextwidth,c]
+    \begin{column}{.55\textwidth}
+      \centering\includegraphics[height=59mm,width=\linewidth,keepaspectratio]{#1}
+    \end{column}
+    \begin{column}{.41\textwidth}
+      #2
+    \end{column}
+  \end{columns}}
+
+% 在两个 frame 之间直接调用。居中等比放大，不裁切图例和坐标轴。
+\newcommand{\PKUFullFigure}[1]{%
+  \begingroup
+  \PKUSpecialPagetrue
+  \setbeamercolor{background canvas}{bg=white}
+  \begin{frame}[plain,noframenumbering]
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[inner sep=0pt,outer sep=0pt] at (current page.center)
+        {\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio]{#1}};
+    \end{tikzpicture}
+  \end{frame}
+  \endgroup}
+
+% \begin{PKUThreeLine}{lrr}{指标 & 方法 A & 方法 B}
+%   误差 & 0.1 & 0.2 \\
+% \end{PKUThreeLine}
+\newenvironment{PKUThreeLine}[2]{%
+  \par\centering
+  \renewcommand{\arraystretch}{1.24}%
+  \begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}#1@{}}
+    \toprule #2 \\ \midrule
+}{\bottomrule\end{tabular*}\par}
+
+% 在数学模式中使用，按等号对齐推导，仅突出最终结果。
+\newcommand{\PKUResult}[1]{{\color{PKURed}#1}}
+
 \begin{document}
 
 \PKUSpecialPagetrue
