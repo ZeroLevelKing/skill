@@ -65,6 +65,13 @@
 \setbeamertemplate{title page}[default][colsep=-4bp,rounded=true,shadow=false]
 \setbeamertemplate{headline}{}
 \newif\ifPKUSpecialPage
+% 同一小节的续页。环境结束后自动恢复标题栏和校徽。
+% 仅关闭页顶装饰，保留普通正文页的页脚与编号。
+\newenvironment{PKUContinuation}[1][]{%
+  \PKUSpecialPagetrue
+  \begin{frame}[environment=PKUContinuation,t,#1]%
+  \vspace*{3mm}%
+}{\end{frame}}
 \setbeamertemplate{frametitle}{%
   \nointerlineskip
   \begin{beamercolorbox}[wd=\paperwidth,leftskip=4mm,rightskip=24mm]{frametitle}
@@ -168,7 +175,7 @@
 \end{frame}
 
 \begin{frame}{二次函数示例：最优点满足梯度为零}
-  此页仅用于验证数学字体，不代表实际科研结果。
+  设 $A$ 为对称正定矩阵，考虑二次函数
   \[
     f(\symbf{x})=\frac{1}{2}\symbf{x}^{\mathsf{T}}A\symbf{x}
       -\symbf{b}^{\mathsf{T}}\symbf{x},
@@ -180,8 +187,44 @@
     \symbf{x}^{\star}=A^{-1}\symbf{b}.
   \]
   \end{block}
-  其他符号测试：$\alpha,\beta,\Omega,\sum_{k=1}^{n}k,\int_0^1 t^2\,\mathrm{d}t$。
+  下面用函数值之差说明该驻点为何是唯一极小点。
 \end{frame}
+
+% 同一小节可连续使用多个无标题栏续页。新话题换回带标题的 frame。
+\begin{PKUContinuation}
+  \begin{block}{极小点的唯一性}
+    令 $\symbf{h}=\symbf{x}-\symbf{x}^{\star}$，在驻点处展开二次函数，
+    \[
+    \begin{aligned}
+      f(\symbf{x})-f(\symbf{x}^{\star})
+       &=\symbf{h}^{\mathsf T}(A\symbf{x}^{\star}-\symbf{b})
+          +\tfrac12\symbf{h}^{\mathsf T}A\symbf{h}\\
+       &=\tfrac12\symbf{h}^{\mathsf T}A\symbf{h}.
+    \end{aligned}
+    \]
+    其中一次项由 $A\symbf{x}^{\star}=\symbf{b}$ 消去。
+  \end{block}
+  \medskip
+  当 $\symbf{h}\ne\symbf{0}$ 时，正定性保证函数值之差严格大于零。
+  因此，只有 $\symbf{x}=\symbf{x}^{\star}$ 能取到最小值。
+\end{PKUContinuation}
+
+\begin{PKUContinuation}
+  \begin{block}{函数值之差与距离的关系}
+    设 $\lambda_{\min}$ 和 $\lambda_{\max}$ 分别为 $A$ 的最小和最大特征值。
+    由上页的二次型表达式可得
+    \[
+      \frac{\lambda_{\min}}{2}\lVert\symbf{h}\rVert_2^2
+      \le f(\symbf{x})-f(\symbf{x}^{\star})
+      \le \frac{\lambda_{\max}}{2}\lVert\symbf{h}\rVert_2^2 .
+    \]
+  \end{block}
+  若函数值之差不超过 $\varepsilon$，则当前点到极小点的距离满足
+  \[
+    \lVert\symbf{x}-\symbf{x}^{\star}\rVert_2
+    \le \sqrt{2\varepsilon/\lambda_{\min}} .
+  \]
+\end{PKUContinuation}
 
 \begin{frame}{结论与讨论}
   \begin{itemize}
