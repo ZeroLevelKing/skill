@@ -32,7 +32,7 @@
 \setbeamercolor{block body example}{fg=Ink,bg=Paper}
 \setbeamercolor{block title alerted}{fg=PKURed,bg=Paper}
 \setbeamercolor{block body alerted}{fg=Ink,bg=Paper}
-\setbeamercolor{page number in head/foot}{fg=Ink!65}
+\setbeamercolor{page number in head/foot}{fg=Ink!59}
 \setbeamerfont{title}{size=\LARGE,series=\mdseries}
 \setbeamerfont{frametitle}{size=\Large,series=\mdseries}
 \setbeamertemplate{navigation symbols}{}
@@ -61,7 +61,7 @@
     \vspace{0pt}{\fontsize{11}{15}\selectfont\color{Ink}#3\par}
     \vspace{1.3mm}{\fontsize{10}{14}\selectfont\color{Ink!65}#4\par}
   \end{minipage}\par
-  \vspace{3mm}{\color{Ink!13}\hrule height0.35pt}\vspace{4mm}}
+  \vspace{3mm}{\color{PKURed!35}\hrule height0.35pt}\vspace{4mm}}
 \setbeamertemplate{title page}[default][colsep=-4bp,rounded=true,shadow=false]
 \setbeamertemplate{headline}{}
 \newif\ifPKUSpecialPage
@@ -74,9 +74,9 @@
 }{\end{frame}}
 \setbeamertemplate{frametitle}{%
   \nointerlineskip
-  \begin{beamercolorbox}[wd=\paperwidth,leftskip=4mm,rightskip=24mm]{frametitle}
-    \vbox to14mm{%
-      \hsize=\dimexpr\paperwidth-28mm\relax
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=9mm,rightskip=24mm]{frametitle}
+    \vbox to12mm{%
+      \hsize=\dimexpr\paperwidth-33mm\relax
       \leftskip=0pt\rightskip=0pt\vfil
       \usebeamerfont{frametitle}\strut\insertframetitle\strut\par
       \ifx\insertframesubtitle\empty\else
@@ -88,20 +88,20 @@
   \ifPKUSpecialPage\else
   \begin{tikzpicture}[remember picture,overlay]
     \fill[Paper] ([xshift=-20mm]current page.north east) rectangle
-      ([yshift=-14mm]current page.north east);
+      ([yshift=-12mm]current page.north east);
     \fill[Paper] ([xshift=-22mm]current page.north east) --
       ([xshift=-20mm]current page.north east) --
       ([xshift=-20mm,yshift=-2mm]current page.north east)
       arc[start angle=0,end angle=90,radius=2mm] -- cycle;
-    \fill[Paper] ([xshift=-20mm,yshift=-12mm]current page.north east) --
-      ([xshift=-20mm,yshift=-14mm]current page.north east) --
-      ([xshift=-22mm,yshift=-14mm]current page.north east)
+    \fill[Paper] ([xshift=-20mm,yshift=-10mm]current page.north east) --
+      ([xshift=-20mm,yshift=-12mm]current page.north east) --
+      ([xshift=-22mm,yshift=-12mm]current page.north east)
       arc[start angle=-90,end angle=0,radius=2mm] -- cycle;
-    \fill[Paper] ([yshift=-14mm]current page.north west) rectangle
-      ([yshift=-14.3mm]current page.north east);
-    \node[anchor=north east,inner sep=0pt,xshift=-5.5mm,yshift=-2.5mm]
+    \fill[Paper] ([yshift=-12mm]current page.north west) rectangle
+      ([yshift=-12.3mm]current page.north east);
+    \node[anchor=north east,inner sep=0pt,xshift=-6mm,yshift=-2mm]
       at (current page.north east)
-      {\includegraphics[height=9mm]{pku-logo.png}};
+      {\includegraphics[height=8mm]{pku-logo.png}};
   \end{tikzpicture}%
   \fi}
 \newcommand{\PKUSpecialLayout}[2]{%
@@ -135,17 +135,17 @@
   \end{tikzpicture}}
 \setbeamertemplate{footline}{%
   \vbox{%
-    \hbox{\color{PKURed!25}\rule{\paperwidth}{0.3pt}}%
-    \vskip3mm
+    \hbox{\color{Ink!19}\rule{\paperwidth}{0.3pt}}%
+    \vskip1.7mm
     \hbox to\paperwidth{%
-      \hspace{5mm}\usebeamerfont{page number in head/foot}%
+      \hspace{9mm}\usebeamerfont{page number in head/foot}%
       \usebeamercolor[fg]{page number in head/foot}%
       \insertshortauthor\enspace|\enspace Peking University\hfill
       \insertshorttitle\hfill
-      \insertframenumber\,/\,\inserttotalframenumber\hspace{5mm}}%
-    \vskip4mm}}
+      \insertframenumber\,/\,\inserttotalframenumber\hspace{9mm}}%
+    \vskip2.2mm}}
 \setbeamertemplate{itemize items}[circle]
-\setbeamersize{text margin left=9mm,text margin right=20mm}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
 
 \title[学术报告排版示例]{学术报告排版示例}
 \subtitle{Academic presentation typography check}
@@ -153,6 +153,19 @@
 \institute{北京大学\quad Peking University}
 \date{\today}
 
+\newcommand{\SectionSlide}[3]{%
+\begingroup
+\PKUSpecialPagetrue
+\begin{frame}[plain,noframenumbering]
+\hspace*{4mm}\begin{minipage}{.86\textwidth}
+{\fontsize{38}{42}\selectfont\color{PKURed}#1\par}
+\vspace{3mm}
+{\fontsize{23}{28}\selectfont #2\par}
+\vspace{4mm}
+{\large\color{Ink!65}#3\par}
+\end{minipage}
+\end{frame}
+\endgroup}
 \begin{document}
 
 \PKUSpecialPagetrue
@@ -173,6 +186,8 @@
   \vspace{2mm}
   \textbf{加粗中文与 Bold English}\quad\textit{Italic English}
 \end{frame}
+
+\SectionSlide{01}{二次函数的最优性}{从驻点条件到误差估计}
 
 \begin{frame}{二次函数示例：最优点满足梯度为零}
   设 $A$ 为对称正定矩阵，考虑二次函数
