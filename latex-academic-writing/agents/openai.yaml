@@ -1,0 +1,4 @@
+interface:
+  display_name: "LaTeX 学术论文写作"
+  short_description: "以个人 Elsevier 模板撰写和修订论文，检查公式、图表、引文与编译结果"
+  default_prompt: "使用 $latex-academic-writing 根据我的研究材料撰写或修改 LaTeX 论文，编译并检查 PDF。"
