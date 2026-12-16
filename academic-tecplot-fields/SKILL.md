@@ -52,3 +52,7 @@ description: 使用实际 Tecplot 绘制科研模型的温度、热流、应力�
 - [单面二维宏](assets/single-face-2d.mcr)：用于已筛成单个平面三角形网格的数据；读文件头注释后适配变量和范围。
 - [Tecplot 官方等值图文档](https://tecplot.azureedge.net/products/360/current/help/users_manual/contour.html)：Primary Value 与 Average Cell 的差别。
 - [官方 PyTecplot 文档](https://tecplot.azureedge.net/products/pytecplot/docs/)；[官方宏指南](https://tecplot.azureedge.net/products/360/current/360-scripting-guide.html)。扩展参数前核对安装版本文档，不猜测宏名。
+
+## 图内文字
+
+绘图时默认不在图内添加说明文字。图题、工况、尺寸说明、参数列表、拟合解读和结论放在图外的图注、正文或讲稿中，已有说明不重复。仅当省略会导致误读且图外难以说明时，才在对应位置加最短的必要标注。保留读图必需的坐标轴名称、单位、刻度、图例、色标和方向标。导出前逐项检查，删除可省略的图内说明。

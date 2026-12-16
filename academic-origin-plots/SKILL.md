@@ -95,3 +95,7 @@ description: 为论文、学术报告和研究汇报创建或修改科研数据�
 - [Python 绘图示例](https://docs.originlab.com/python/examples/graphing/)
 - [工程保存、打开和对象查找](https://docs.originlab.com/originpro/namespaceoriginpro_1_1project.html)
 - [Origin 图复制与 OLE 嵌入](https://docs.originlab.com/origin-help/paste-embed-ole/)
+
+## 图内文字
+
+绘图时默认不在图内添加说明文字。图题、工况、尺寸说明、参数列表、拟合解读和结论放在图外的图注、正文或讲稿中，已有说明不重复。仅当省略会导致误读且图外难以说明时，才在对应位置加最短的必要标注。保留读图必需的坐标轴名称、单位、刻度、图例、色标和方向标。导出前逐项检查，删除可省略的图内说明。
