@@ -1,0 +1,4 @@
+interface:
+  display_name: "学术公式规范"
+  short_description: "统一学术论文和汇报中的矩阵、向量、分量、上下标与单位书写"
+  default_prompt: "使用 $academic-formulas 检查论文或汇报中的公式，按数学含义统一符号和字形。"
