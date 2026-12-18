@@ -9,6 +9,8 @@ description: "使用 Word 撰写、修改和检查中英文学术论文，基于
 
 需要为用户本人署名时读取[个人署名](../academic-writing/references/byline.md)。涉及数学符号或公式的撰写、修订和转换时读取[学术公式规范](../academic-formulas/SKILL.md)，按对象含义区分粗斜体矩阵、向量与普通斜体分量。
 
+撰写或改写时遵循[省略内部过程记录](../academic-writing/SKILL.md#省略内部过程记录)。题名、正文、页眉页脚及图表题注默认省去稿件版本、修改经过和无关测试轮次，保留有研究意义的次数与条件。
+
 ## 开始工作
 
 - 先读取同级个人技能 `../artifact-template-academic/SKILL.md` 和 `artifact-template.json`，解析其参考文件。中文用 `assets/reference.docx`，全文英文用 `assets/reference-en.docx`。不复制模板资产到本技能，避免两套副本漂移。
