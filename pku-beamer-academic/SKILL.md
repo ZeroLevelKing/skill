@@ -7,16 +7,12 @@ description: 使用 LaTeX Beamer 创建、修改和编译学术报告幻灯片�
 
 面向学术报告生成可继续编辑的 LaTeX 项目与编译后的 PDF。使用中文或英文取决于用户和听众，不把所有报告都写成中文。
 
-需要为用户本人署名时读取[个人署名](../academic-writing/references/byline.md)。涉及数学符号或公式的撰写、修订和转换时读取[学术公式规范](../academic-formulas/SKILL.md)，按对象含义区分粗斜体矩阵、向量与普通斜体分量。
-
-涉及计算力学时查阅[计算力学中英文术语表](../academic-writing/references/computational-mechanics.md)。遵循[术语与表述一致性](../academic-writing/SKILL.md#术语与表述一致性)，同一概念在正文、图表和讲稿中沿用同一名称，交付前核对近义变体。
-
-撰写或改写时遵循[省略内部过程记录](../academic-writing/SKILL.md#省略内部过程记录)。封面、页脚、正文、图例、讲稿和备注默认省去稿件版本、修改经过和无关测试轮次，保留有研究意义的次数与条件。
+先读[共用规则](../academic-writing/references/manuscripts-and-slides.md)，按任务选用写作、署名、公式与图表规范。幻灯片另读[汇报共用规范](../academic-writing/references/slides.md)。
 
 ## 必须保留的用户偏好
 
 - 内容页参考 Beamer 的 Madrid 学术主题，默认 16:9、浅灰页面，以北大红作为基准色：页面标题色带采用红底浅色字，正文保持深色。正文内容分组采用开放式排版：深色小标题、细分隔线、与页面一致的背景及留白，不使用红底白字的大块标题帽、粉色底板、圆角卡片、阴影或嵌套框。封面和结束页采用独立版式：官方横式组合标识、左对齐深色大标题、细分隔线和底部北大红饰带，不使用大圆角色块面板。无侧栏、阴影、装饰水印、导航条和翻页图标；设置 `\setbeamertemplate{navigation symbols}{}`。内容页页脚以细线分隔，显示简短作者、学校、报告短标题及当前页/总页数。
-- 中文正文和标题均为黑体 `SimHei`，英文正文和标题均为 `Times New Roman`，公式为 `Latin Modern Math`。Beamer 默认无衬线字体可能覆盖英文选择，因此同时设置 `\setmainfont` 与 `\setsansfont`，使用 `professionalfonts` 和 `serif` 字体主题。
+- Beamer 默认无衬线字体可能覆盖英文选择，因此同时设置 `\setmainfont` 与 `\setsansfont`，使用 `professionalfonts` 和 `serif` 字体主题。
 - 用 XeLaTeX 编译，不用 pdfLaTeX。通过 `ctex` 的 `fontset=none` 明确控制中文字体，通过 `unicode-math` 明确控制公式字体。不要同时加载 `mathptmx`、`newtxmath` 等替换公式字体的包。
 - 内容页及备份页标题栏右端留出 20mm 浅色区域，红色色带到此为止；官方校徽 `assets/pku-logo.png` 居中放在这块留白中，与标题栏垂直对齐，不叠在红底上。默认标题栏高 12mm，校徽距页顶 2mm、右边 6mm，高 8mm。长标题在红色色带内换行或缩短，不能侵入校徽区。封面及结束页改用 `assets/pku-lockup.png` 官方“校徽＋中英文校名”横式组合，置于左上方，不重复叠加圆形校徽。用模板的 `\PKUSpecialPagetrue` / `\PKUSpecialPagefalse` 在对应 frame 外切换。保持纵横比与留白；不要重绘、拉伸、裁切或用普通字体拼出官方校名组合。色彩和来源见 [品牌资源](references/branding.md)。
 - 在结论页之后设置独立结束页，与封面共用 `\PKUSpecialLayout`，显示“谢谢 / Questions and discussion”、报告人及学校。封面和结束页用 plain、noframenumbering，不显示正文页脚。封面标题最多两行，过长时调整分行和纵向间距，避免与副标题及报告人信息重叠。按报告语言调整文案；只在用户提供时添加联系方式。有备份材料时结束页位于主报告末尾、备份页之前。
@@ -70,9 +66,3 @@ description: 使用 LaTeX Beamer 创建、修改和编译学术报告幻灯片�
 - 大图页。无题宏为 \PKUFullFigure{图文件}，适合网格、云图和复杂图形。默认在图下预留一行图题，使用带图题的 plain frame，按剩余空间等比居中，不裁切或拉伸。仅当用户明确要求无题纯图时才直接使用上述无题宏。检查下一张普通页恢复原样。
 - 学术三线表。在普通 frame 内使用 PKUThreeLine 环境，参数依次为列格式和表头，见主模板示例。表宽 96%，行距系数 1.24，首列左对齐、数值右对齐。组间可用 \addlinespace[1mm]，不加竖线或色块。
 - 公式推导。条件、推导和结果按顺序展开，用 aligned 对齐等号，用数学模式中的 \PKUResult{公式或数值} 以北大红突出关键结果。长推导接 PKUContinuation，按需使用浅红分隔线分组，保留 Latin Modern Math。
-
-## 图题与表题
-
-每张科研图和每张表都必须有清晰、可见的标题。图题放在图下，表题放在表上，置于对象外部。并排的独立图表分别给题，组合图各分图用子题区分。标题用简明名词短语点明对象、变量或对照条件，核对坐标轴、图例及表头，避免写入图表没有展示的量。页标题、分析句和图例不能代替图表标题。
-
-分析按需保留。只有理解图表、说明判据或支撑核心论证需要时，才在题目之外另写简短解读。汇报中的一般趋势和数字复述留给讲者口述。交付前逐图逐表核对标题是否齐全、准确且与对象相邻。

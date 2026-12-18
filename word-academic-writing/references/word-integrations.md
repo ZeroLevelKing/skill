@@ -30,12 +30,17 @@
 
 ## 独立 MathType 公式
 
+- 个人模板使用 MathType 7，居中排式，括号编号靠右，使用 Insert Number 和 Insert Reference，保留 MACROBUTTON MTPlaceRef 和 SEQ MTEqn。
+
 - 通过已安装的 Word MathType 插件创建/编辑独立公式。独立带号公式优先用 Right-numbered；引用与更新使用插件提供的命令。
 - 真正的 MathType 示例应存在 `Equation.DSMT4` OLE 对象。公式号可表现为 Word 域，但由 MathType 的 `MTEqn`、`MTPlaceRef` 机制维护；一般 `SEQ Equation` 不能代替它。
 - 变量、上下标和张量记号保持全文一致；公式后解释首次出现的量、单位和适用条件。内容正确性与编号机制分别检查。
 - 顺序调整后检查 `(1)`、`(2)` 及正文引用；打开代表性对象确认编辑器能识别。XML 中的 ProgID 只能证明对象类型，不能证明软件启动成功。
 
 ## Zotero
+
+- 个人模板的 CSL 标识和语言见[模板基线](template-profile.md)。按期刊切换版本，明确要求时采用 GB/T 7714—2015。英文默认 en-US，文献表字体和悬挂缩进由 Bibliography 样式控制。
+- 保留 Field 及自动更新设置。用 Add/Edit Citation 和 Add/Edit Bibliography 插入真实条目与文献表，删除模板中的演示提示。不要混用 EndNote 和 Zotero 域，缺失样式或连接失败时说明情况。
 
 - 用 Zotero 技能的状态检查确认桌面程序和本地接口，再读取所需条目。接口未运行时按实际错误恢复；不把一次连接失败推断为 Zotero 未安装。
 - `ZOTERO_PREF_*` 是分段保存的文档首选项，需按数值后缀顺序合并，不按字符串排序。预配置中有 style ID 不等于文档已有实际动态引文。

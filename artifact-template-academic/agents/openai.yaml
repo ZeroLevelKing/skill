@@ -1,7 +1,7 @@
 interface:
   display_name: "默认学术论文 Academic"
-  short_description: "Create documents with the 默认学术论文 Academic template"
+  short_description: "选择个人中英文 Word 论文参考文件，沿用现有样式与自动编号"
   icon_large: "./assets/preview.png"
-  default_prompt: "Use $artifact-template-academic to create a document with this template."
+  default_prompt: "使用 $artifact-template-academic 选择合适的语言模板并制作 Word 学术论文。"
 policy:
   allow_implicit_invocation: true

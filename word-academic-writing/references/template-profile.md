@@ -36,6 +36,10 @@
 应结合 Word 实际渲染、插件刷新和语义核对。工具报告中的字段数不是“可投稿”判断；已存在 MathType 对象不证明新输入公式已经正确转为 MathType。
 
 
-## 2026-11-26 行内公式规则补充
+## 行内公式基线
 
 两份参考的 `m:mathPr/m:mathFont` 均为 Latin Modern Math，当前参考不含行内 OMML 示例。行内公式强制使用 Word 原生 OMML，独立公式继续使用 MathType；行内字号随正文，保留中文 1.5 倍及英文 1.3 倍的可伸展行距，不使用固定行高。实际字体、基线与复杂行内公式的行距须随稿渲染验证；本次只更新规则，不将其记为已完成实际行内样例测试。
+
+## 既有 Zotero 验证记录
+
+Validated on this computer on 2026-11-25 with Zotero 10.0.6 and Word 16.0: GB/T 7714-2025 numeric, GB/T 7714-2015 numeric, APA 7, IEEE, Nature, Chicago author-date, Elsevier Harvard and NLM/Vancouver. Actual Zotero Refresh generated four dynamic citations and a dynamic bibliography in each test; repeated-source identity, grouped citations and MathType OLE objects were preserved. A GB2025 citation-order reversal changed the repeated citation from [1] to [2]. Tests used two journal articles from the existing library, not exhaustive validation of every item type or journal-specific requirement.

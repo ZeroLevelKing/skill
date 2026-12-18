@@ -7,17 +7,11 @@ description: 为论文、学术报告和研究汇报创建或修改科研数据�
 
 对数据和统计图，使用 Python 驱动实际 Origin 软件完成绘图。Python 可用于数据读取、整理和统计，但本技能负责的数据和统计图必须由 Origin 创建和导出；不再用 Matplotlib、Seaborn 等直接画图来模仿 Origin。用户另有明确要求时遵从用户要求；Origin 不可用时说明阻塞，不静默换用其他绘图库。
 
-涉及计算力学时查阅[计算力学中英文术语表](../academic-writing/references/computational-mechanics.md)。遵循[术语与表述一致性](../academic-writing/SKILL.md#术语与表述一致性)，图题、坐标轴、图例和色标沿用正文中已确定的术语。
+图面文字按[图表文字](../academic-writing/SKILL.md#图表文字)、[术语一致性](../academic-writing/SKILL.md#术语与表述一致性)和[省略内部过程记录](../academic-writing/SKILL.md#省略内部过程记录)处理。出现量符号和单位时读[公式规范](../academic-formulas/SKILL.md)，使用绘图软件支持的排版方式。
 
-图题、图例、系列名和图注遵循[省略内部过程记录](../academic-writing/SKILL.md#省略内部过程记录)。按方法或工况标识数据，避免把“第二版”“测试 3”等内部标签带入图面。保留源数据的追溯信息。
+## 适用范围
 
-## Origin 与 Tecplot 的分工
-
-- Origin 处理变量关系和统计汇总：曲线、散点、误差棒、拟合、收敛性、计时、内存、分组统计及其多面板图；普通统计数值表的热图也可由 Origin 制作。
-- 温度、热流、应力和误差在物理网格上的分布，使用独立的 [Tecplot 技能](../academic-tecplot-fields/SKILL.md)。先判断是“变量之间的关系”还是“物理位置上的场”，不按“误差图”“热图”的名称决定工具。
-- 只观察或表现一个面上的量或误差时，使用 Tecplot 二维面图即可，可以作为正文主图；保留实际面内坐标、原始网格及单位。不强制附带完整三维模型。
-- 需要解释多面位置、边界交接、曲面或体内关系时使用 Tecplot 三维图或切片。展开图按表达目标选用，明确坐标变换和接缝，不把不同面的数据无说明地压到一个平面。
-- 网格映射、节点/单元变量位置、Primary Value Flood、色标、布局和重开验证由 Tecplot 技能负责。Origin 工程仍保存完整 OPJU；一份报告可同时保留 Origin 数据统计图和 Tecplot 二维/三维场图。
+处理变量关系和统计汇总，包括普通统计热图。若颜色代表实际网格上的场量，改由 `academic-tecplot-fields` 处理该图，结束该图的 Origin 流程。
 
 ## 避免记事本与文本窗口干扰
 
@@ -110,7 +104,3 @@ description: 为论文、学术报告和研究汇报创建或修改科研数据�
 - [Python 绘图示例](https://docs.originlab.com/python/examples/graphing/)
 - [工程保存、打开和对象查找](https://docs.originlab.com/originpro/namespaceoriginpro_1_1project.html)
 - [Origin 图复制与 OLE 嵌入](https://docs.originlab.com/origin-help/paste-embed-ole/)
-
-## 图内文字
-
-绘图时默认不在图内添加说明文字。图题、工况、尺寸说明、参数列表、拟合解读和结论放在图外的图注、正文或讲稿中，已有说明不重复。仅当省略会导致误读且图外难以说明时，才在对应位置加最短的必要标注。保留读图必需的坐标轴名称、单位、刻度、图例、色标和方向标。导出前逐项检查，删除可省略的图内说明。

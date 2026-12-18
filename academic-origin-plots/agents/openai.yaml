@@ -1,5 +1,6 @@
 interface:
   display_name: "Origin 学术绘图"
   short_description: "Origin 数据统计图及完整工程；二维面场与三维场转 Tecplot，批处理不弹文本窗口"
+  default_prompt: "使用 $academic-origin-plots 根据我的数据绘制科研统计图，检查曲线辨识度并保存可编辑的 Origin 工程。"
 policy:
   allow_implicit_invocation: true

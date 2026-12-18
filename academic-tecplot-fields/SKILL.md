@@ -7,9 +7,7 @@ description: 使用实际 Tecplot 绘制科研模型的温度、热流、应力�
 
 用实际 Tecplot 导入计算数据、设置场图、保存布局并导出。Python 用于读写数据、核验和驱动软件，不以其他绘图库生成图片冒充 Tecplot 结果。用户指定的表达目标和图幅优先，不把三维效果当成质量标准。
 
-涉及计算力学时查阅[计算力学中英文术语表](../academic-writing/references/computational-mechanics.md)。遵循[术语与表述一致性](../academic-writing/SKILL.md#术语与表述一致性)，图题、坐标轴、图例和色标沿用正文中已确定的术语。
-
-图题、图例、系列名和图注遵循[省略内部过程记录](../academic-writing/SKILL.md#省略内部过程记录)。按方法或工况标识数据，避免把“第二版”“测试 3”等内部标签带入图面。保留源数据的追溯信息。
+图面文字按[图表文字](../academic-writing/SKILL.md#图表文字)、[术语一致性](../academic-writing/SKILL.md#术语与表述一致性)和[省略内部过程记录](../academic-writing/SKILL.md#省略内部过程记录)处理。出现量符号和单位时读[公式规范](../academic-formulas/SKILL.md)，使用绘图软件支持的排版方式。
 
 ## 工具与维度选择
 
@@ -18,7 +16,7 @@ description: 使用实际 Tecplot 绘制科研模型的温度、热流、应力�
 | 一个平面上的温度、热流或误差，重点是面内位置和数值 | Tecplot 二维面图；优先保留真实网格及面内坐标，无需附带整个三维模型 |
 | 多面之间的位置关系、边界交接、曲面、体场、切片或空间方向 | Tecplot 三维图；选能支持论点的视角或切片 |
 | 明确需要面内分布的可展开曲面 | Tecplot 展开图，标明展开坐标、接缝及变换；若会歪曲几何关系，改用三维 |
-| 误差随网格数或步长变化、计时和内存随规模变化、误差棒、拟合及分组统计 | [Origin 技能](../academic-origin-plots/SKILL.md)，保存完整 OPJU |
+| 误差随网格数或步长变化、计时和内存随规模变化、误差棒、拟合及分组统计 | 切换到 `academic-origin-plots`，结束该图的 Tecplot 流程 |
 | 类别与数值组成的普通统计热图 | Origin；物理面上的场云图使用 Tecplot |
 
 同一报告可同时使用两种工具。按信息含义选择，而非按“误差图”“热图”这些名字选择。单个面的二维 Tecplot 图可以是正文主图，不必降为辅助图；需要几何关联时才增加三维概览。不要将有不同高度或不同表面的数据直接压到同一平面。
@@ -56,7 +54,3 @@ description: 使用实际 Tecplot 绘制科研模型的温度、热流、应力�
 - [单面二维宏](assets/single-face-2d.mcr)：用于已筛成单个平面三角形网格的数据；读文件头注释后适配变量和范围。
 - [Tecplot 官方等值图文档](https://tecplot.azureedge.net/products/360/current/help/users_manual/contour.html)：Primary Value 与 Average Cell 的差别。
 - [官方 PyTecplot 文档](https://tecplot.azureedge.net/products/pytecplot/docs/)；[官方宏指南](https://tecplot.azureedge.net/products/360/current/360-scripting-guide.html)。扩展参数前核对安装版本文档，不猜测宏名。
-
-## 图内文字
-
-绘图时默认不在图内添加说明文字。图题、工况、尺寸说明、参数列表、拟合解读和结论放在图外的图注、正文或讲稿中，已有说明不重复。仅当省略会导致误读且图外难以说明时，才在对应位置加最短的必要标注。保留读图必需的坐标轴名称、单位、刻度、图例、色标和方向标。导出前逐项检查，删除可省略的图内说明。
