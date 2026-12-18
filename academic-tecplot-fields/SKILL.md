@@ -7,7 +7,7 @@ description: 使用实际 Tecplot 绘制科研模型的温度、热流、应力�
 
 用实际 Tecplot 导入计算数据、设置场图、保存布局并导出。Python 用于读写数据、核验和驱动软件，不以其他绘图库生成图片冒充 Tecplot 结果。用户指定的表达目标和图幅优先，不把三维效果当成质量标准。
 
-遵循[术语与表述一致性](../academic-writing/SKILL.md#术语与表述一致性)，图题、坐标轴、图例和色标沿用正文中已确定的术语。
+涉及计算力学时查阅[计算力学中英文术语表](../academic-writing/references/computational-mechanics.md)。遵循[术语与表述一致性](../academic-writing/SKILL.md#术语与表述一致性)，图题、坐标轴、图例和色标沿用正文中已确定的术语。
 
 图题、图例、系列名和图注遵循[省略内部过程记录](../academic-writing/SKILL.md#省略内部过程记录)。按方法或工况标识数据，避免把“第二版”“测试 3”等内部标签带入图面。保留源数据的追溯信息。
 

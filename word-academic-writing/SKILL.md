@@ -9,7 +9,7 @@ description: "使用 Word 撰写、修改和检查中英文学术论文，基于
 
 需要为用户本人署名时读取[个人署名](../academic-writing/references/byline.md)。涉及数学符号或公式的撰写、修订和转换时读取[学术公式规范](../academic-formulas/SKILL.md)，按对象含义区分粗斜体矩阵、向量与普通斜体分量。
 
-遵循[术语与表述一致性](../academic-writing/SKILL.md#术语与表述一致性)，同一概念在正文、图表和讲稿中沿用同一名称，交付前核对近义变体。
+涉及计算力学时查阅[计算力学中英文术语表](../academic-writing/references/computational-mechanics.md)。遵循[术语与表述一致性](../academic-writing/SKILL.md#术语与表述一致性)，同一概念在正文、图表和讲稿中沿用同一名称，交付前核对近义变体。
 
 撰写或改写时遵循[省略内部过程记录](../academic-writing/SKILL.md#省略内部过程记录)。题名、正文、页眉页脚及图表题注默认省去稿件版本、修改经过和无关测试轮次，保留有研究意义的次数与条件。
 
